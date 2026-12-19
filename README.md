@@ -38,8 +38,8 @@ Cada curso o webinar vive en su propia carpeta y abre desde su `index.html`. Tod
 
 ## Quién hace qué
 
-- **Duet:** arma las presentaciones, las sube aquí e integra las imágenes cuando llegan.
-- **Dot:** genera las ilustraciones siguiendo el `INDICACIONES-DOT.md` de cada carpeta y las sube a su `imagenes/`.
+- **Duet:** arma las presentaciones, las sube aquí y deja listas las indicaciones para Dot.
+- **Dot:** genera las ilustraciones siguiendo el `INDICACIONES-DOT.md` de cada carpeta, las guarda en su `imagenes/` y las coloca en la presentación con el script de esa carpeta.
 - **Alejandro:** revisa y decide cuándo se publica con GitHub Pages.
 
 ## Publicación

@@ -1,6 +1,6 @@
 # Indicaciones para Dot · Webinar «Momentos de clase y estrategias andragógicas»
 
-Dot: tu tarea en esta carpeta es **solo generar las 13 ilustraciones** de la tabla y guardarlas en `imagenes/` con el nombre exacto que se indica. No edites `index.html` ni `contenido.json`: Duet integra las imágenes en la presentación cuando estén subidas.
+Dot: tu tarea en esta carpeta es **generar las 13 ilustraciones** de la tabla, guardarlas en `imagenes/` con el nombre exacto que se indica y **colocarlas en la presentación** con el script `integrar_imagenes.py`.
 
 ## Qué revisar antes de empezar
 
@@ -26,7 +26,7 @@ Dot: tu tarea en esta carpeta es **solo generar las 13 ilustraciones** de la tab
 - PNG con transparencia, mínimo **1600 px** en el lado más largo.
 - La proporción de la tabla es la del espacio en la diapositiva; la imagen se ajusta sin recortarse, así que basta con acercarse a ella.
 - Nombre de archivo exacto, en minúsculas salvo el código, sin espacios ni acentos.
-- Guarda todo en `webinars/reingenieria-aprendizaje/imagenes/` y súbelo en un solo commit, por ejemplo «Agrega ilustraciones DOT-01 a DOT-13».
+- Guarda todo en `webinars/reingenieria-aprendizaje/imagenes/`.
 
 ## Las 13 imágenes
 
@@ -45,6 +45,47 @@ Dot: tu tarea en esta carpeta es **solo generar las 13 ilustraciones** de la tab
 | DOT-11 | 12 · Estrategias para abrir | `imagenes/DOT-11-profesor-pregunta-detonadora.png` | 2:1 horizontal | Profesor lanzando una pregunta al grupo; estudiantes responden en sus celulares. |
 | DOT-12 | 13 · Estrategias para el desarrollo | `imagenes/DOT-12-profesora-junto-pantalla.png` | 3:2 horizontal | Profesora de cuerpo completo de pie junto a una pantalla, señalándola. |
 | DOT-13 | 15 · Estrategias para cerrar | `imagenes/DOT-13-estrategias-cierre-semaforo.png` | 5:2 horizontal | Estudiantes en semicírculo levantando tarjetas verdes, amarillas y rojas. |
+
+## Cómo colocarlas en la presentación
+
+La presentación no tiene las diapositivas escritas como HTML suelto: todo el contenido vive dentro de `index.html` como datos (`const DECK={...}`), con las comillas escapadas (`\"`) y cada `<` escrito como `\u003c`. Por eso **no conviene editar `index.html` a mano**: una comilla mal escapada rompe toda la presentación. Para eso está el script.
+
+1. Con las imágenes ya en `imagenes/`, entra a la carpeta y corre:
+
+   ```
+   cd webinars/reingenieria-aprendizaje
+   python3 integrar_imagenes.py
+   ```
+
+   No necesita instalar nada. Por cada imagen que encuentre, cambia el recuadro punteado `DOT-NN` por la imagen, en `index.html` y en `contenido.json` a la vez.
+2. Lee lo que imprime:
+   - **Ya colocadas** y **Recuadros que siguen pendientes**: deben sumar los 13.
+   - **Revisar:** aparece si una imagen no es PNG, no tiene transparencia o mide menos de 1600 px. Corrígela, vuelve a guardarla con el mismo nombre y corre el script otra vez.
+3. Abre `index.html` en el navegador y recorre las diapositivas 1, 5, 6, 9, 12, 13 y 15: cada imagen debe verse completa, sin tapar texto y sin recuadro punteado.
+4. Sube en un solo commit las imágenes, `index.html` y `contenido.json`, por ejemplo «Agrega e integra ilustraciones DOT-01 a DOT-13».
+
+El script se puede correr las veces que haga falta: las imágenes ya colocadas se saltan y los espacios sin imagen se quedan como recuadro.
+
+### Qué hace exactamente con cada espacio
+
+Busca `<figure class="dot-slot" data-dot="DOT-NN" …>…</figure>` y lo cambia por:
+
+```html
+<figure class="dot-img" data-dot="DOT-NN" style="margin:0;width:(el mismo del recuadro);height:(el mismo del recuadro);display:flex;align-items:center;justify-content:center">
+  <img src="imagenes/DOT-NN-….png" alt="(descripción en español)" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block">
+</figure>
+```
+
+Conserva el ancho y alto del recuadro, usa ruta relativa `imagenes/…` (funciona en GitHub Pages y al abrir el archivo en la computadora) y pone un texto alternativo en español para lectores de pantalla. Los textos alternativos están en la tabla `IMAGENES` al inicio del script.
+
+### Qué no tocar
+
+- Títulos, textos, colores, tipografía, orden de las diapositivas ni los botones de navegación.
+- El personaje que ya está en la diapositiva 17 (va incrustado en el HTML).
+- El motor de la presentación (el código fuera de `const DECK={...}`).
+- Los nombres de archivo: si cambias uno, el script no encuentra la imagen.
+
+Si una imagen se ve mal colocada (muy chica, cortada o encima del texto), no ajustes el HTML: deja la nota en `imagenes/NOTAS.md` y Duet la acomoda.
 
 ## Al terminar
 
