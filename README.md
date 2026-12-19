@@ -15,7 +15,8 @@ capacitacion-docente-cda/
 │       ├── contenido.json           Contenido fuente para reconstruir la presentación
 │       ├── assets/                  Personajes ya integrados
 │       ├── imagenes/                Ilustraciones que genera Dot (pendientes)
-│       └── INDICACIONES-DOT.md      Qué imagen va en cada espacio
+│       ├── INDICACIONES-DOT.md      Qué imagen va en cada espacio y cómo colocarla
+│       └── integrar_imagenes.py     Coloca las imágenes en la presentación
 └── recursos/
     └── identidad-visual/            Lámina maestra y personajes CDA para generar imágenes
 ```
